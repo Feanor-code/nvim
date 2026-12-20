@@ -33,10 +33,16 @@ local options = {
     tabstop = 4,
     shiftwidth = 4,
     softtabstop = 4,
-    autoindent = true
+    autoindent = true,
+	cindent = false,
+	smartindent = false
 }
 
 vim.diagnostic.config({ virtual_text = true })
+vim.g.python_indent = {
+	closed_paren_align_last_line = false,
+	continue = "shiftwidth"
+}
 
 for k, v in pairs (options) do
 	vim.opt[k] = v
